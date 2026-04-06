@@ -1,14 +1,291 @@
-# Check all endpoints
-Write-Host "Final verification..." -ForegroundColor Cyan
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog · AVS Migration · Coral Devops</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-post {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+        }
+        .blog-post h1 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .blog-meta {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .blog-meta i {
+            margin-right: 6px;
+        }
+        .blog-post h2 {
+            font-size: 1.75rem;
+            color: #111827;
+            margin: 40px 0 20px;
+        }
+        .blog-post h3 {
+            font-size: 1.35rem;
+            color: #111827;
+            margin: 30px 0 15px;
+        }
+        .blog-post p {
+            color: #374151;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .blog-post strong {
+            color: #111827;
+        }
+        .case-study {
+            background: #f9fafb;
+            padding: 28px;
+            border-left: 4px solid #0a66c2;
+            margin: 32px 0;
+            border-radius: 8px;
+        }
+        .case-study h4 {
+            color: #0a66c2;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+        .case-study ul, .blog-post ul {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .case-study li, .blog-post li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .blog-post ol {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .blog-post ol li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .blog-post code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #e11d48;
+        }
+        .blog-cta {
+            background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 48px 0 24px;
+        }
+        .blog-cta h3 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .blog-cta p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 0;
+        }
+        .btn-blog {
+            display: inline-block;
+            background: white;
+            color: #0a66c2;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        .btn-blog:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .contact-email {
+            text-align: center;
+            margin-top: 32px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        .contact-email a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-email a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .blog-post h1 {
+                font-size: 1.8rem;
+            }
+            .blog-post h2 {
+                font-size: 1.4rem;
+            }
+            .case-study {
+                padding: 20px;
+            }
+            .blog-cta {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-mark">CD</span>
+                <span class="nav-logo-text">
+                    <span>Coral Devops</span>
+                    <span>Modern Infrastructure Automation</span>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="solutions.html">Solutions</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="nav-cta"><span>Get Started</span><span>→</span></a>
+            </nav>
+        </div>
+    </header>
 
-$testUrls = @(
-    "https://coraldevops.vercel.app/",
-    "https://coraldevops.vercel.app/blog",
-    "https://coraldevops.vercel.app/services",
-    "https://coraldevops.vercel.app/solutions"
-)
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">From On-Prem VMware to Azure VMware Solution (AVS)</h1>
+                <p class="page-subtitle">
+                    Rapid Migrations with Built-In Automation for ANZ Teams
+                </p>
+            </div>
+        </section>
 
-foreach ($url in $testUrls) {
-    $status = Invoke-WebRequest -Uri $url -UseBasicParsing -Method Head
-    Write-Host "$url - Status: $($status.StatusCode)" -ForegroundColor Green
-}
+        <section class="content-section">
+            <div class="container">
+                <article class="blog-post">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar-alt"></i> April 2026 &nbsp;|&nbsp;
+                        <i class="fas fa-user"></i> Coral DevOps Team – Auckland, New Zealand &nbsp;|&nbsp;
+                        <i class="fas fa-clock"></i> 8 min read
+                    </div>
+
+                    <p>Broadcom's VMware licensing changes have created real pressure across New Zealand and Australia. Many mid-sized organisations face steep subscription cost increases, the end of perpetual licences, and the need to modernise infrastructure without massive disruption or budget blowouts.</p>
+
+                    <p>For ops teams that have traditionally relied on <strong>click-ops</strong> — manually configuring VMs, networks, and storage through vCenter consoles or Azure portals — the thought of a cloud migration can feel overwhelming. The fear is that moving to Azure VMware Solution (AVS) will either lock you into more manual work or require a complete (and expensive) shift to advanced DevOps practices.</p>
+
+                    <p>At Coral DevOps, we specialise in bridging exactly that gap. We deliver fast, low-risk VMware-to-AVS migrations while embedding <strong>Infrastructure as Code (IaC) with Terraform</strong> from day one. The result? You get your workloads running in Azure quickly, with a modern automated pipeline that makes future operations faster, more reliable, and less dependent on manual clicks.</p>
+
+                    <p>Here are two recent examples that demonstrate what's achievable for medium-sized organisations.</p>
+
+                    <!-- Case Study 1 -->
+                    <div class="case-study">
+                        <h4>📋 Case Study 1: US-Based Retail Services Provider</h4>
+                        <p><strong>10,000+ Daily Customer Connections</strong></p>
+                        <p><strong>The Challenge:</strong> This organisation operated approximately <strong>300 VMs</strong> on-premise, including 100 Citrix Virtual Delivery Agents and 80 RDS session hosts. Their environment supported over <strong>10,000 daily customer connections</strong> across nationwide retail services. Rising VMware costs and ageing hardware made staying on-prem unsustainable, but any extended downtime to the Citrix/RDS farms would directly impact revenue and customer experience.</p>
+                        <p><strong>Our Automated Approach:</strong> We executed a full lift-and-shift to Azure VMware Solution in a matter of <strong>weeks</strong>, not months:</p>
+                        <ul>
+                            <li><strong>Terraform IaC pre-provisioning:</strong> Before moving any data, we used Terraform to fully provision the target AVS environment — clusters, networking, storage policies, and VM configurations — as code. This created an identical, production-ready landing zone in Azure ahead of cutover.</li>
+                            <li><strong>Custom PowerCLI automation for re-IP:</strong> We developed tailored PowerCLI scripts that automatically handled re-IP addressing for all migrated VMs during the cutover window, eliminating error-prone manual updates.</li>
+                            <li><strong>24-hour cutover:</strong> The actual switch occurred in a single planned 24-hour maintenance window with zero data loss. The Citrix and RDS farms came back online seamlessly for all users.</li>
+                        </ul>
+                        <p><strong>The Automation Outcome:</strong> Post-cutover, the client received fully automated Terraform pipelines. Their teams can now provision new VMs, scale Citrix/RDS farms, or create test environments with a simple <code>terraform apply</code> — replacing repetitive click-ops with repeatable, version-controlled processes.</p>
+                    </div>
+
+                    <!-- Case Study 2 -->
+                    <div class="case-study">
+                        <h4>📋 Case Study 2: US-Based SaaS Technology Provider</h4>
+                        <p><strong>Up to 6,000 Concurrent Connections</strong></p>
+                        <p><strong>The Challenge:</strong> This provider ran a mission-critical SaaS platform across three environments (Production, QA, and Development) — a total of <strong>180 VMs</strong>. The platform handles up to <strong>6,000 maximum concurrent customer connections</strong> at peak. They needed a swift exit from on-prem VMware while preserving consistency across environments and avoiding long outages.</p>
+                        <p><strong>Our Automated Approach:</strong> We applied the same disciplined, automation-first methodology:</p>
+                        <ul>
+                            <li>Full Terraform-driven provisioning of the AVS landing zone <em>prior to migration</em>, ensuring every environment was stood up consistently as code.</li>
+                            <li>Parallel replication using VMware HCX, combined with our custom PowerCLI scripts for re-IP, DNS updates, and environment-specific configurations.</li>
+                            <li>A coordinated 24-hour cutover that moved Production, QA, and Development together, maintaining alignment without manual reconfiguration.</li>
+                        </ul>
+                        <p><strong>The Automation Outcome:</strong> The project completed in the same tight timeframe. The client now operates with a single source-of-truth Terraform pipeline that enables self-service infrastructure provisioning across all three environments. What once required multiple team members clicking through consoles can now be done reliably and auditably through Git-based workflows.</p>
+                    </div>
+
+                    <h2>Why Automation Matters — Especially for ANZ Ops Teams</h2>
+                    <p>Many New Zealand and Australian organisations still lean heavily on click-ops for day-to-day VMware and Azure management. While this works for small, static environments, it becomes risky and time-consuming as scale increases — configuration drift, human error, and slow response times are common side effects.</p>
+
+                    <p>Our approach delivers the best of both worlds:</p>
+                    <ol>
+                        <li><strong>Pre-provision with Terraform IaC</strong> — We never migrate into a blank AVS cluster. Everything is defined and deployed as code beforehand, so the environment is consistent, documented, and ready on day one.</li>
+                        <li><strong>Automated re-IP and configuration</strong> — Our custom PowerCLI scripts turn what used to be a manual, weekend-long task into a repeatable, zero-touch process.</li>
+                        <li><strong>Post-migration automation pipeline</strong> — You don't just move your VMs. You receive ready-to-use Terraform pipelines that let your local ops team provision, scale, and manage infrastructure without going back to heavy click-ops. This is a practical stepping stone toward modern practices — no big bang required.</li>
+                        <li><strong>24-hour cutovers that succeed</strong> — Even complex Citrix + RDS environments with thousands of active connections can move safely when automation handles the heavy lifting.</li>
+                    </ol>
+
+                    <p>These projects show that medium-sized businesses can achieve enterprise-grade speed and reliability without the overhead of large consultancies. You keep control, reduce long-term manual effort, and gain a foundation for easier future scaling or modernisation.</p>
+
+                    <h2>Why AVS + Automation Is a Smart Move for NZ and Australian Organisations Right Now</h2>
+                    <p>AVS lets you retain your familiar vSphere/vCenter experience while gaining Azure's scale, native integrations (backups, monitoring, networking), and predictable consumption pricing. For ANZ teams, this means:</p>
+                    <ul>
+                        <li>Minimal re-training</li>
+                        <li>Local time-zone support from a New Zealand-based specialist</li>
+                        <li>Alignment with local compliance and data-sovereignty expectations</li>
+                    </ul>
+
+                    <p>Most importantly, embedding Terraform automation during the migration turns a one-time project into lasting operational improvement — reducing reliance on click-ops while keeping things practical for your current team.</p>
+
+                    <h2>Ready to Move Beyond Click-Ops and Escape VMware Cost Pressure?</h2>
+                    <p>If you're running Citrix, RDS, or a significant VMware estate in New Zealand or Australia and the Broadcom changes have you exploring options, Coral DevOps can help.</p>
+
+                    <p>We focus on <strong>speed + automation</strong> — delivering migrations in weeks with built-in IaC that makes your ops team's life easier afterwards.</p>
+
+                    <div class="blog-cta">
+                        <h3>Free 30-Minute AVS Readiness Workshop</h3>
+                        <p>We'll review your environment and show how Terraform automation could work for you.<br>No hard sell, just practical advice.</p>
+                        <a href="contact.html" class="btn-blog">Book Your Workshop →</a>
+                    </div>
+
+                    <div class="contact-email">
+                        <i class="fas fa-envelope"></i> Contact us: 
+                        <a href="mailto:Kai@coraldevops.com">Kai@coraldevops.com</a>
+                    </div>
+
+                    <p style="text-align: center; margin-top: 32px; color: #6b7280; font-size: 0.9rem;">
+                        Let's turn your VMware exit into a faster, more automated future — tailored for ANZ operations.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Coral Devops. All rights reserved.</span>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
