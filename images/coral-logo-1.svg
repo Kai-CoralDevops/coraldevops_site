@@ -1,0 +1,29 @@
+<svg width="280" height="70" viewBox="0 0 280 70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="280" height="70" fill="white"></rect>
+
+  <!-- Cloud + rack icon -->
+  <g transform="translate(18,18)">
+    <!-- cloud -->
+    <path d="M16 24
+             C12 24, 9 21, 9 17.5
+             C9 14.5, 11.2 12.2, 14.2 11.7
+             C14.9 8.5, 17.7 6, 21 6
+             C24.3 6, 27.1 8.5, 27.8 11.7
+             C30.5 12.1, 32.5 14.4, 32.5 17.2
+             C32.5 20.3, 30 22.8, 26.9 22.8
+             L16 24 Z" fill="#e0ecff"></path>
+    <!-- rack -->
+    <rect x="10" y="24" width="20" height="14" rx="2" fill="#1e3a8a"></rect>
+    <rect x="12" y="26" width="16" height="2" rx="1" fill="#bfdbfe"></rect>
+    <rect x="12" y="30" width="10" height="2" rx="1" fill="#bfdbfe"></rect>
+    <circle cx="25" cy="31" r="1.2" fill="#fb7185"></circle>
+  </g>
+
+  <!-- Text -->
+  <text x="80" y="32" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#0f172a">
+    Coral Devops
+  </text>
+  <text x="80" y="48" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#64748b">
+    coraldevops.com
+  </text>
+</svg>

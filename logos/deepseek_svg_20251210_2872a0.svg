@@ -1,0 +1,21 @@
+[file name]: coral-devops-logo-simple.svg
+[file content begin]
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Outer Circle -->
+    <circle cx="200" cy="200" r="180" fill="#0A66C2" fill-opacity="0.1" stroke="#0A66C2" stroke-width="10"/>
+    
+    <!-- Gear Icon -->
+    <path d="M200 80C200 80 240 90 240 90L240 110L200 100L160 110L160 90C160 90 200 80 200 80Z" fill="#0A66C2"/>
+    <path d="M320 200C320 200 310 240 310 240L290 240L300 200L290 160L310 160C310 160 320 200 320 200Z" fill="#0A66C2"/>
+    <path d="M200 320C200 320 160 310 160 310L160 290L200 300L240 290L240 310C240 310 200 320 200 320Z" fill="#0A66C2"/>
+    <path d="M80 200C80 200 90 160 90 160L110 160L100 200L110 240L90 240C90 240 80 200 80 200Z" fill="#0A66C2"/>
+    
+    <!-- Inner Circle -->
+    <circle cx="200" cy="200" r="100" fill="#0A66C2" fill-opacity="0.2" stroke="#0A66C2" stroke-width="6"/>
+    
+    <!-- Arrow -->
+    <path d="M200 140L200 260" stroke="white" stroke-width="12" stroke-linecap="round"/>
+    <path d="M170 220L200 260L230 220" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+[file content end]

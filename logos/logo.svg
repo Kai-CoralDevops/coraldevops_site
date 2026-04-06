@@ -1,0 +1,39 @@
+[file name]: coral-devops-logo.svg
+[file content begin]
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="256" cy="256" r="240" fill="#0A66C2" fill-opacity="0.1" stroke="#0A66C2" stroke-width="12"/>
+    
+    <!-- Outer Gear -->
+    <path d="M256 80L256 60" stroke="#0A66C2" stroke-width="16" stroke-linecap="round"/>
+    <path d="M256 452L256 432" stroke="#0A66C2" stroke-width="16" stroke-linecap="round"/>
+    <path d="M432 256L452 256" stroke="#0A66C2" stroke-width="16" stroke-linecap="round"/>
+    <path d="M60 256L80 256" stroke="#0A66C2" stroke-width="16" stroke-linecap="round"/>
+    
+    <!-- Gear Teeth -->
+    <path d="M256 80L256 120" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M256 392L256 432" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M392 256L432 256" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M80 256L120 256" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    
+    <!-- Diagonal Teeth -->
+    <path d="M168.463 168.463L142.426 142.426" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M343.537 343.537L369.574 369.574" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M168.463 343.537L142.426 369.574" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M343.537 168.463L369.574 142.426" stroke="#0A66C2" stroke-width="12" stroke-linecap="round"/>
+    
+    <!-- Inner Circle -->
+    <circle cx="256" cy="256" r="120" fill="#0A66C2" fill-opacity="0.2" stroke="#0A66C2" stroke-width="8"/>
+    
+    <!-- Arrow -->
+    <path d="M256 200L256 312" stroke="white" stroke-width="16" stroke-linecap="round"/>
+    <path d="M224 280L256 312L288 280" stroke="white" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Gear Inner Details -->
+    <circle cx="256" cy="256" r="60" fill="#0A66C2" fill-opacity="0.3"/>
+    <circle cx="256" cy="256" r="40" fill="#0A66C2" fill-opacity="0.5"/>
+    
+    <!-- Center Dot -->
+    <circle cx="256" cy="256" r="16" fill="white"/>
+</svg>
+[file content end]

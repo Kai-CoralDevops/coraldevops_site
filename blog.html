@@ -1,0 +1,14 @@
+# Check all endpoints
+Write-Host "Final verification..." -ForegroundColor Cyan
+
+$testUrls = @(
+    "https://coraldevops.vercel.app/",
+    "https://coraldevops.vercel.app/blog",
+    "https://coraldevops.vercel.app/services",
+    "https://coraldevops.vercel.app/solutions"
+)
+
+foreach ($url in $testUrls) {
+    $status = Invoke-WebRequest -Uri $url -UseBasicParsing -Method Head
+    Write-Host "$url - Status: $($status.StatusCode)" -ForegroundColor Green
+}

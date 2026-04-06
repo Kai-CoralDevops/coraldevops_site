@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services · Coral Devops</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-mark">CD</span>
+                <span class="nav-logo-text">
+                    <span>Coral Devops</span>
+                    <span>Modern Infrastructure Automation</span>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="solutions.html">Solutions</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="nav-cta"><span>Get Started</span><span>→</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">DevOps Services</h1>
+                <p class="page-subtitle">
+                    Comprehensive DevOps solutions to accelerate your development lifecycle and improve reliability.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="cards-grid">
+                    <div class="card" id="terraform">
+                        <div class="card-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Terraform & Infrastructure as Code</h3>
+                        <p>Design, implement, and manage infrastructure using Terraform. We create reusable modules, establish best practices, and implement state management for scalable infrastructure.</p>
+                    </div>
+                    <div class="card" id="kubernetes">
+                        <div class="card-icon">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <h3>Kubernetes Management</h3>
+                        <p>Deploy, scale, and manage containerized applications with Kubernetes. We design cluster architectures, implement monitoring, and optimize resource utilization.</p>
+                    </div>
+                    <div class="card" id="cicd">
+                        <div class="card-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>CI/CD Pipeline Development</h3>
+                        <p>Build end-to-end CI/CD pipelines with tools like Jenkins, GitLab CI, GitHub Actions, or CircleCI. Automate testing, security scanning, and deployment processes.</p>
+                    </div>
+                    <div class="card" id="ansible">
+                        <div class="card-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Configuration Management</h3>
+                        <p>Implement Ansible, Chef, or Puppet for automated configuration management. Ensure consistency across servers and environments with infrastructure automation.</p>
+                    </div>
+                    <div class="card" id="monitoring">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Monitoring & Observability</h3>
+                        <p>Implement comprehensive monitoring solutions with Prometheus, Grafana, ELK stack, or Datadog. Gain visibility into system performance and troubleshoot issues faster.</p>
+                    </div>
+                    <div class="card" id="migration">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Cloud Migration</h3>
+                        <p>Migrate applications and infrastructure to AWS, Azure, or Google Cloud. We handle assessment, planning, execution, and optimization of cloud migrations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title">Trusted by Engineering Teams</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial">
+                        <p>"Their Terraform implementation reduced our infrastructure provisioning time from days to minutes."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Jeff Bunker</h4>
+                                <p>Platform Engineering Lead</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"The CI/CD pipeline they built increased our deployment frequency by 300% while reducing errors."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Chris Meyers</h4>
+                                <p>VP of Engineering</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Coral Devops. All rights reserved.</span>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+[file content end]

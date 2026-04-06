@@ -1,0 +1,19 @@
+# Vercel
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Terraform (if you have it)
+terraform/
+*.tfstate
+*.tfstate.*
+.terraform/

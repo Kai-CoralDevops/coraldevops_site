@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solutions · Coral Devops</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-mark">CD</span>
+                <span class="nav-logo-text">
+                    <span>Coral Devops</span>
+                    <span>Modern Infrastructure Automation</span>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="solutions.html" class="active">Solutions</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="nav-cta"><span>Get Started</span><span>→</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">DevOps Solutions</h1>
+                <p class="page-subtitle">
+                    Tailored solutions for specific infrastructure challenges and business requirements.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>VMware to Azure Migration</h3>
+                        <p>Complete migration strategy from VMware environments to Microsoft Azure. Includes assessment, planning, execution, and optimization for minimal downtime.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Cloud Landing Zones</h3>
+                        <p>Design and implement secure, scalable cloud foundations with proper networking, identity management, and governance controls for AWS, Azure, or GCP.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <h3>GitOps Implementation</h3>
+                        <p>Establish GitOps workflows where infrastructure changes are managed through Git pull requests and automated deployments using ArgoCD or Flux.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3>Hybrid Cloud Solutions</h3>
+                        <p>Bridge on-premise and cloud environments with secure connectivity, consistent tooling, and unified management across infrastructure.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Platform Engineering</h3>
+                        <p>Build internal developer platforms that abstract infrastructure complexity and enable self-service provisioning for development teams.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Disaster Recovery Automation</h3>
+                        <p>Implement automated disaster recovery solutions with infrastructure as code, ensuring business continuity and rapid recovery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Implementation Process</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Assessment</h4>
+                            <p>Comprehensive analysis of current infrastructure, processes, and requirements.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-pencil-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Planning</h4>
+                            <p>Detailed solution design, architecture planning, and implementation roadmap.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Implementation</h4>
+                            <p>Agile development and deployment of solutions with regular feedback loops.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Knowledge Transfer</h4>
+                            <p>Comprehensive documentation, training, and support for your team.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Coral Devops. All rights reserved.</span>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
