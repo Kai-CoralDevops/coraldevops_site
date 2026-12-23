@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog · NSX-T Firewall Lockdown with Terraform · Coral Devops</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-post {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+        }
+        .blog-post h1 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .blog-meta {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .blog-meta i {
+            margin-right: 6px;
+        }
+        .blog-post h2 {
+            font-size: 1.75rem;
+            color: #111827;
+            margin: 40px 0 20px;
+        }
+        .blog-post h3 {
+            font-size: 1.35rem;
+            color: #111827;
+            margin: 30px 0 15px;
+        }
+        .blog-post p {
+            color: #374151;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .blog-post strong {
+            color: #111827;
+        }
+        .case-study {
+            background: #f9fafb;
+            padding: 28px;
+            border-left: 4px solid #0a66c2;
+            margin: 32px 0;
+            border-radius: 8px;
+        }
+        .case-study h4 {
+            color: #0a66c2;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+        .case-study ul, .blog-post ul {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .case-study li, .blog-post li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .blog-post ol {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .blog-post ol li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .blog-post code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #e11d48;
+        }
+        .blog-cta {
+            background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 48px 0 24px;
+        }
+        .blog-cta h3 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .blog-cta p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 0;
+        }
+        .btn-blog {
+            display: inline-block;
+            background: white;
+            color: #0a66c2;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        .btn-blog:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .contact-email {
+            text-align: center;
+            margin-top: 32px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        .contact-email a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-email a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .blog-post h1 {
+                font-size: 1.8rem;
+            }
+            .blog-post h2 {
+                font-size: 1.4rem;
+            }
+            .case-study {
+                padding: 20px;
+            }
+            .blog-cta {
+                padding: 24px;
+            }
+        }
+        .blog-post pre {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .blog-post pre code { padding: 0; color: #111827; }
+        .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+        .blog-post table { width: 100%; border-collapse: collapse; color: #374151; }
+        .blog-post th, .blog-post td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-mark">CD</span>
+                <span class="nav-logo-text">
+                    <span>Coral Devops</span>
+                    <span>Modern Infrastructure Automation</span>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="solutions.html">Solutions</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="nav-cta"><span>Get Started</span><span>→</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="page-title">From “Allow Any Any” to Least Privilege</h1>
+                <p class="page-subtitle">
+                    Locking down NSX-T on Azure VMware Solution with Terraform
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <article class="blog-post">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar-alt"></i> December 2026 &nbsp;|&nbsp;
+                        <i class="fas fa-user"></i> Coral DevOps Team – Auckland, New Zealand &nbsp;|&nbsp;
+                        <i class="fas fa-clock"></i> 4 min read
+                    </div>
+
+                    <p>A migration to Azure VMware Solution (AVS) often leaves one job unfinished: the distributed firewall still says <code>allow any any</code>. Workloads can talk to each other freely, so one compromised server can reach far more than it should.</p>
+                    <p>We recently completed a network lockdown for an APAC client, managing the NSX-T Distributed Firewall entirely through the Terraform NSX-T provider.</p>
+
+                    <div class="case-study">
+                        <h4>📋 Case Study: APAC Organisation with Multiple Business Units</h4>
+                        <p><strong>The challenge:</strong> Replace a broad allow rule with granular, least-privilege policies across several business units sharing an AVS environment, without the rule base becoming unmanageable.</p>
+                        <p><strong>The approach:</strong></p>
+                        <ul>
+                            <li><strong>One source of truth:</strong> firewall groups, policies and rules are defined in a version-controlled Terraform repository.</li>
+                            <li><strong>Build on what exists:</strong> Terraform data sources read existing NSX-T groups, services and VMs.</li>
+                            <li><strong>Consistent naming and addressing:</strong> IP ranges and naming conventions for each business unit are defined centrally.</li>
+                            <li><strong>Predictable ordering:</strong> each business unit has its own block of policy sequence numbers.</li>
+                            <li><strong>Readable intent:</strong> the repository standard requires comments explaining what each block is for.</li>
+                        </ul>
+                        <p><strong>The outcome:</strong> firewall policy is now expressed as code, so a change can be reviewed, traced and repeated.</p>
+                    </div>
+
+                    <h2>How the code is organised</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <tr><th>File</th><th>Purpose</th></tr>
+                            <tr><td><code>data.tf</code></td><td>Reads existing NSX-T objects and builds reference maps</td></tr>
+                            <tr><td><code>locals.tf</code></td><td>Holds IP ranges and naming conventions</td></tr>
+                            <tr><td><code>main.tf</code></td><td>Creates dynamic groups, security policies and rules</td></tr>
+                        </table>
+                    </div>
+
+                    <h2>What a policy looks like</h2>
+                    <p>This is a simplified, illustrative example with made-up names. Group membership follows VM tags, so a newly tagged server picks up the right rules.</p>
+<pre><code>data "nsxt_policy_service" "https" {
+  display_name = "HTTPS"
+}
+
+# Web servers, selected by tag
+resource "nsxt_policy_group" "web" {
+  display_name = "app1-prd-web"
+  criteria {
+    condition {
+      key         = "Tag"
+      member_type = "VirtualMachine"
+      operator    = "EQUALS"
+      value       = "role|app1-web"
+    }
+  }
+}
+
+resource "nsxt_policy_security_policy" "web" {
+  display_name    = "app1-prd-web"
+  category        = "Application"
+  sequence_number = 4001
+
+  # Allow inbound HTTPS only
+  rule {
+    display_name       = "allow-https-in"
+    sequence_number    = 10
+    destination_groups = [nsxt_policy_group.web.path]
+    services           = [data.nsxt_policy_service.https.path]
+    scope              = [nsxt_policy_group.web.path]
+    action             = "ALLOW"
+    logged             = true
+  }
+
+  # Drop all other inbound traffic
+  rule {
+    display_name       = "drop-other-in"
+    sequence_number    = 20
+    destination_groups = [nsxt_policy_group.web.path]
+    scope              = [nsxt_policy_group.web.path]
+    action             = "DROP"
+    logged             = true
+  }
+}</code></pre>
+
+                    <h2>Tips before you start your own lockdown</h2>
+                    <ul>
+                        <li>Map real traffic flows and confirm them with application owners before blocking anything.</li>
+                        <li>Roll out one application or environment at a time, with logging on and a tested rollback.</li>
+                        <li>Leave gaps between sequence numbers so new rules slot in without renumbering.</li>
+                        <li>Stop manual edits in the NSX-T console, or the code and the firewall will drift apart.</li>
+                    </ul>
+
+                    <div class="blog-cta">
+                        <h3>Still Running “Allow Any Any”?</h3>
+                        <p>Book a free 30-minute session to talk through your NSX-T firewall and how to lock it down safely.</p>
+                        <a href="contact.html" class="btn-blog">Book a Session →</a>
+                    </div>
+
+                    <div class="contact-email">
+                        <i class="fas fa-envelope"></i> Contact us:
+                        <a href="mailto:Kai@coraldevops.com">Kai@coraldevops.com</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Coral Devops. All rights reserved.</span>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
